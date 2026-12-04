@@ -83,7 +83,7 @@ function HomepagePromise() {
   const ownedPercent = totalShort ? Math.round((totalShort - unowned) / totalShort * 100) : 0;
   const tiles = [
     { value: money(unexplained), long: 'Short-paid with no recorded reason', short: 'No reason', id: 'INV-104' },
-    { value: money(aged), long: 'Short-paid bills older than 15 days', short: '15+ days old', id: 'INV-101' },
+    { value: money(aged), long: 'All short-paid bills older than 15 days, owned or not', short: 'All gaps 15+ days old, owned or not', id: 'INV-101' },
     { value: '₹0', long: 'Silently written off in this desk', short: 'Silent write-offs', id: 'INV-102' },
     { value: `${ownedPercent}%`, long: 'Short-paid ₹ with an owner · Day 0 target: 100%', short: '₹ with an owner', id: 'INV-108' },
   ];
