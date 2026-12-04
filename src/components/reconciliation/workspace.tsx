@@ -184,7 +184,7 @@ export function Workspace({ initial, demo = false, onSave, onSignOut }: Props) {
       {demo && <div aria-label="Desk summary" className="mt-3 flex flex-wrap items-center gap-x-1 text-xs">
         <Button variant="ghost" size="sm" className={`h-auto px-1 py-1 text-xs ${deskCheck?.ok === false || !caseHistoryIntact ? 'text-destructive' : 'text-money-ok'}`} onClick={() => openProof('record')}>🔒 Record {deskCheck?.ok === false || !caseHistoryIntact ? 'altered' : 'intact'} · {deskBlocks.length} blocks</Button><span>·</span>
         <Button variant="ghost" size="sm" className="h-auto px-1 py-1 text-xs" onClick={() => openProof('servicenow')}>⚡ {escalations} escalations</Button><span>·</span>
-        <Button variant="ghost" size="sm" className="h-auto px-1 py-1 text-xs" onClick={() => openProof('impact')}>~{impactHours} h saved per {sampleImpact.totalBills} bills</Button>
+        <Button variant="ghost" size="sm" className="h-auto px-1 py-1 text-xs" onClick={() => openProof('impact')}>~{impactHours} h saved per {sampleImpact.totalBills} sample bills (estimate)</Button>
       </div>}
       {(() => { const owned = cases.length === 0 || cases.every(i => w.exceptions.find(e => e.invoiceId === i.id)?.owner); const closed = cases.every(i => caseStatus(w, i.id) === 'resolved'); const s1 = w.allocations.length > 0; const cur = !s1 ? 1 : !owned ? 2 : !closed ? 3 : 0;
   const steps: [number, string, string, string, boolean][] = [
