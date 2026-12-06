@@ -57,17 +57,30 @@ function Index() {
       <PresentationHeader />
       <main className="col my-0 mx-auto max-w-[1200px]">
         <HomepagePromise /><PhoneStory />
-        <ImportedSectionADistributorPaysShort />
-        <details id="detail-how" className="er-app border-b border-border"><summary className="cursor-pointer py-3 text-sm font-semibold">How it works · 3 steps</summary><QuickTour /></details><div className="er-app"><DesignDecisions /></div>
-        <details className="er-app border-y border-border"><summary className="cursor-pointer py-3 text-sm font-semibold">Lender desk</summary><CanonicalWorkflows /></details>
+        <div className="er-app"><QuickTour /></div>
+        <div className="er-app"><CanonicalWorkflows /></div>
+        <div className="er-app"><BuilderStrip compact /></div>
+        <div className="er-app"><DesignDecisions /></div>
         <details className="er-app border-b border-border"><summary className="cursor-pointer py-3 text-sm font-semibold">ServiceNow simulated workflow</summary><ServiceNowITILSection /></details>
-        <ImportedSectionOpenWhatYouCare openDetails={openDetails} setOpenDetails={setOpenDetails} deadline={deadline} /><div className="er-app"><PlainWords /><NotBuilt /></div>
+        <ImportedSectionADistributorPaysShort />
+        <ImportedSectionOpenWhatYouCare openDetails={openDetails} setOpenDetails={setOpenDetails} deadline={deadline} />
+        <div className="er-app"><details id="detail-worth" className="border-b border-border"><summary className="cursor-pointer py-3 text-sm font-semibold">What it could be worth · estimate calculator</summary><WorthCalculator /></details><details className="border-b border-border"><summary className="cursor-pointer py-3 text-sm font-semibold">Sources, numbers &amp; trust tags</summary><SampleCaveats /><BeforeAfterScorecard /></details></div><div className="er-app"><PlainWords /><NotBuilt /></div>
         <ImportedSection2 />
       </main>
       <ImportedFooter />
       <a href="#contact" className="hidden">Let's talk</a>
     </div>
   );
+}
+
+function lakh(paise: number) {
+  return `₹${(paise / 100 / 100000).toFixed(1)}L`;
+}
+
+function SampleCaveats() {
+  const w = autoMatch(benchmarkWorkspace());
+  const sampleDay = [...w.receipts.map(r => r.date)].sort().at(-1) ?? '';
+  return <p className="mt-3 text-xs leading-5 text-muted-foreground">How the homepage tiles are computed: matched short-payments only; the unreferenced receipt stays held. Ageing is at {sampleDay}. Ownership is the current sample state, not timestamped proof of Day 0. ₹0 is actual write-offs, not hypothetical loss prevented. All figures are from the sample batch.</p>;
 }
 
 function HomepagePromise() {
@@ -88,14 +101,11 @@ function HomepagePromise() {
     { value: `${ownedPercent}%`, long: 'Short-paid ₹ with an owner · Day 0 target: 100%', short: '₹ with an owner', id: 'INV-108' },
   ];
   return <section className="er-app er-money-hero" aria-label="Every Rupee at a glance">
-    <div className="er-hero-grid"><div><p className="er-eyebrow">EVERY RUPEE · RECEIVABLES WORKBENCH · SAMPLE DATA</p><h1>Customers pay less than the bill. The missing money usually belongs to nobody.</h1><p className="er-hero-sub">Every Rupee gives every missing rupee a reason, an owner and a deadline on Day 0, and keeps proof nobody can quietly change.</p><p className="er-author-line">Built by Rupak Ghanpathi, ex-HDFC Bank BA: requirements → rules → tests → a working product.</p><div className="er-hero-actions"><Button asChild><Link to="/demo">Open the desk</Link></Button><Button variant="outline" asChild><a href="#walkthrough">See one case</a></Button><Button variant="ghost" asChild><a href="mailto:rupakr2g@gmail.com">Let’s talk</a></Button></div></div>
-      <aside className="er-sample-money"><p className="text-xs font-semibold uppercase text-muted-foreground">Computed from existing sample data</p><h2>On {w.invoices.length} sample bills worth <b>{money(billed)}</b>, Every Rupee found <b className="text-money-risk">{money(unowned)} unowned</b></h2><div className="er-live-tiles">{tiles.map(t => <a key={t.id + t.short} href={`/demo?batch=25#case/${t.id}`}><strong>{t.value}</strong><span className="er-long-label">{t.long}</span><span className="er-short-label">{t.short}</span><span className="er-tile-arrow" aria-hidden="true">↗</span></a>)}</div><p className="er-explanation mt-3 text-[10px] leading-4 text-muted-foreground">Matched short-payments only; the unreferenced receipt stays held. Ageing is at {sampleDay}. Ownership is the current sample state, not timestamped proof of Day 0. ₹0 is actual write-offs, not hypothetical loss prevented.</p></aside>
+    <div className="er-hero-grid"><div><p className="er-eyebrow">ORDER-TO-CASH &amp; LENDING EXCEPTIONS · INDIA</p><h1>Customers pay less than the bill. Give every missing rupee an owner on Day 0.</h1><p className="er-hero-sub">Every Rupee pairs clear payments automatically, holds unreferenced cash instead of guessing, enforces a second approver above ₹10,000, and seals every case step in a tamper-evident SHA-256 trail.</p><div className="er-hero-actions"><Button asChild><Link to="/demo">Open Receivables Desk →</Link></Button><Button variant="outline" asChild><Link to="/lender-demo">Try Lender EMI Bounce Desk →</Link></Button><Button variant="ghost" asChild><a href="/demo?tour=1">60-sec guided tour</a></Button></div></div>
+      <aside className="er-sample-money"><p className="text-xs font-semibold uppercase text-muted-foreground">Sample {w.invoices.length}-bill distributor batch · {lakh(billed)} billed</p><h2>On {w.invoices.length} sample bills worth <b>{money(billed)}</b>, Every Rupee found <b className="text-money-risk">{money(unowned)} unowned</b></h2><div className="er-live-tiles">{tiles.map(t => <a key={t.id + t.short} href={`/demo?batch=25#case/${t.id}`}><strong>{t.value}</strong><span className="er-long-label">{t.long}</span><span className="er-short-label">{t.short}</span><span className="er-tile-arrow" aria-hidden="true">↗</span></a>)}</div><p className="er-explanation mt-3 text-[11px] leading-4 text-muted-foreground">Sample batch computed live by the rule engine. Click any tile to inspect or test the case in the desk.</p></aside>
     </div>
     <div className="er-outcome-chips">{[[UserCheck, 'Day 0 · every gap gets an owner'], [CircleDollarSign, '₹0 silent write-offs'], [History, 'Every edit shows']].map(([Icon, label]) => { const Symbol = Icon as typeof UserCheck; return <div key={String(label)}><Symbol size={20}/><b>{String(label)}</b></div>; })}</div>
     <details className="er-curiosity"><summary><span>A customer pays ₹1,00,000 short. How long can a deduction take to resolve?</span><ChevronDown size={18}/></summary><p><b>About 41 days on average</b> · <a href="https://www.highradius.com/finsider/deduction-metrics-enterprises/" target="_blank" rel="noreferrer" className="underline">HighRadius ↗</a>. Every Rupee’s goal: an owner on Day 0. The published figure is resolution time, not time without an owner.</p></details>
-    <WorthCalculator />
-    <BuilderStrip compact />
-    <details className="border-b border-border"><summary className="cursor-pointer py-3 text-sm font-semibold">Sources, numbers &amp; trust tags</summary><BeforeAfterScorecard /></details>
   </section>;
 }
 function WorthCalculator() {
