@@ -141,4 +141,4 @@ npx vitest run
 
 ---
 
-*Independent portfolio product built with synthetic sample data · Not affiliated with Cello World Ltd or any brand named in samples · Statutory tax rules (Income Tax s.194Q, CGST s.34(2), RBI Fair Lending guidelines) are summarised from public sources as of Oct 2026 for workflow design illustration and do not constitute tax or legal advice.*
+*Built with synthetic sample data · Not affiliated with Cello World Ltd or any brand named in samples · Statutory tax rules (Income Tax s.194Q, CGST s.34(2), RBI Fair Lending guidelines) are summarised from public sources as of Oct 2026 for workflow design illustration and do not constitute tax or legal advice.*
