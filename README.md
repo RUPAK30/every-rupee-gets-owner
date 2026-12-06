@@ -2,7 +2,7 @@
 
 **Short-payment reconciliation from invoice to cash. Every gap gets a reason, an owner, and an ending—never a guess.**
 
-[![Live App](https://img.shields.io/badge/Live_Product-every--rupee--gets--owner.lovable.app-111827?style=flat-square)](https://every-rupee-gets-owner.lovable.app/)
+[![Live App](https://img.shields.io/badge/Live_Product-everyrupee--app.vercel.app-111827?style=flat-square)](https://everyrupee-app.vercel.app/)
 [![Canonical Spec](https://img.shields.io/badge/Canonical_Spec_&_Case_Study-everyrupee--o2c.vercel.app-0F766E?style=flat-square)](https://everyrupee-o2c.vercel.app/)
 [![Tests](https://img.shields.io/badge/Engine_Tests-27%2F27_Passing-15803D?style=flat-square)](src/lib/reconciliation/engine.test.ts)
 [![Full Suite](https://img.shields.io/badge/Full_Spec_UAT-31%2F31_Passing-15803D?style=flat-square)](https://everyrupee-o2c.vercel.app/desk.html?uat=1)
@@ -29,9 +29,9 @@ In Indian B2B distribution, a single short-paid invoice is rarely one problem—
 
 | Surface | URL | What You Can Do |
 | :--- | :--- | :--- |
-| **Interactive Product App** *(this repo)* | [`every-rupee-gets-owner.lovable.app`](https://every-rupee-gets-owner.lovable.app/) | Guided 60-second tour, live **Receivables Desk** (`/demo`), **Lender NACH Bounce Desk** (`/lender-demo`), tamper-evident SHA-256 history verifier, and private saved workspaces (`/workspace`). |
-| **Receivables Desk (`/demo`)** | [`/demo`](https://every-rupee-gets-owner.lovable.app/demo) | Four sample invoices (Billed **₹1,91,300** · Received **₹1,73,710** · Gap **₹17,590**). Run auto-match, verify Ten Today sales approvals, test maker-checker blocks, and inspect the tamper-evident audit chain. |
-| **Lender EMI Bounce Desk (`/lender-demo`)** | [`/lender-demo`](https://every-rupee-gets-owner.lovable.app/lender-demo) | Same engine applied to bounced loan instalments: parses NACH return codes (`04`, `61`, `06`), routes to Collections / Ops / Relationship, and enforces RBI Aug 2023 penal-charge rules. |
+| **Interactive Product App** *(this repo)* | [`everyrupee-app.vercel.app`](https://everyrupee-app.vercel.app/) | Guided 60-second tour, live **Receivables Desk** (`/demo`), **Lender NACH Bounce Desk** (`/lender-demo`), tamper-evident SHA-256 history verifier, and private saved workspaces (`/workspace`). |
+| **Receivables Desk (`/demo`)** | [`/demo`](https://everyrupee-app.vercel.app/demo) | Four sample invoices (Billed **₹1,91,300** · Received **₹1,73,710** · Gap **₹17,590**). Run auto-match, verify Ten Today sales approvals, test maker-checker blocks, and inspect the tamper-evident audit chain. |
+| **Lender EMI Bounce Desk (`/lender-demo`)** | [`/lender-demo`](https://everyrupee-app.vercel.app/lender-demo) | Same engine applied to bounced loan instalments: parses NACH return codes (`04`, `61`, `06`), routes to Collections / Ops / Relationship, and enforces RBI Aug 2023 penal-charge rules. |
 | **Quote-to-Cash Route** | [`everyrupee-o2c.vercel.app`](https://everyrupee-o2c.vercel.app/) | Follow one discount end-to-end from a sales rep’s request in **Ten Today** (`APV-2026-031`) to closed books in **Every Rupee**. |
 | **Full Executable Specification** | [`everyrupee-o2c.vercel.app/desk.html`](https://everyrupee-o2c.vercel.app/desk.html) | All 16 business rules (`BR-1`–`BR-11`, `LR-1`–`LR-5`), 31 in-browser UAT tests, BRD, and Jira/CSV exports. |
 
@@ -137,7 +137,7 @@ npx vitest run
 
 1. **[Every Rupee — Canonical Spec & Case Study](https://everyrupee-o2c.vercel.app/)** (`RUPAK30/Cello-O2C-Deduction-Workflow-Case-Study`) — Full BRD, 16 rules, 31 browser-run UAT cases, and Jira CSV exports.
 2. **[Ten Today — B2B Sales Execution Module](https://tentoday.vercel.app/)** — Caps field sales reps at 10 ranked daily actions, enforces discount approval freezes, and issues the sealed `APV` tokens verified by Every Rupee.
-3. **[Viraam — 2½-Minute Standup Close](https://lull-hr.vercel.app/)** — Calendar-anchored team meeting close with aggregate-only Friday reporting and 100 automated tests.
+3. **[Viraam — 2½-Minute Standup Close](https://viraam-hr.vercel.app/)** — Calendar-anchored team meeting close with aggregate-only Friday reporting and 100 automated tests.
 
 ---
 
